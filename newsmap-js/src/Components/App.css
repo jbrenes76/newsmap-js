@@ -281,9 +281,3 @@ button:active {
 .SourcesModal-Source p {
   margin-top: 0;
 }
-
-.Rd-map-frame {display:flex; flex-direction:column; height:100%; min-height:0;}
-.Rd-status {flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; font-size:13px; background:#161616; color:#eee;}
-.Rd-status button {font-size:12px; border:1px solid #888; padding:3px 8px;}
-.Rd-map-content {flex:1; position:relative; min-height:0; overflow:hidden;}
-.Rd-empty {color:white; padding:2rem; font-size:1.1rem;}

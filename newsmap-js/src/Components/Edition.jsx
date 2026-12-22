@@ -64,15 +64,16 @@ function Edition({
   refreshTime,
   onArticleClick,
 }) {
-  let items = useCategoryItems(categories, refreshTime, edition, itemsPerCategory, weightingMode);
+  const {items, snapshot, error} = useCategoryItems(categories, refreshTime, edition, itemsPerCategory, weightingMode);
 
   // Fast visual update
   // (Article sizes update every 60 seconds, doesn't refetch)
   useFastVisualRefresh(weightingMode === "time", 60 * 1000);
 
-  if (items.length === 0) {
-    return null;
-  }
+  const validFeeds = snapshot?.sourceStatus.filter(source => source.status === "ok").length ?? 0;
+  const checked = snapshot ? new Date(snapshot.updatedAt).toLocaleTimeString("es-DO", {timeZone:"America/Santo_Domingo", hour:"2-digit", minute:"2-digit"}) : "";
+  const status = error || (snapshot ? (snapshot.stale ? "Datos en caché · " : snapshot.partial ? "Actualización parcial · " : "") +
+    validFeeds + "/" + snapshot.sourceStatus.length + " fuentes RSS disponibles · " + checked + " AST" : "Cargando titulares dominicanos…");
 
   const Map = {
     "tree": TreeMap,
@@ -81,7 +82,13 @@ function Edition({
   }[mode];
 
   return (
-    <Map
+    <div className="Rd-map-frame">
+      <div className="Rd-status" role="status">
+        <span>{status}</span>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("newsmap-refresh"))}>Actualizar</button>
+      </div>
+      <div className="Rd-map-content">
+      {items.length ? <Map
       items={items}
       itemRender={props => (
         <Article
@@ -93,7 +100,9 @@ function Edition({
           {...props}
         />
       )}
-    />
+    /> : <div className="Rd-empty">{error ? "Sin titulares disponibles." : snapshot ? "No hay titulares en las categorías seleccionadas." : "Consultando fuentes RSS…"}</div>}
+      </div>
+    </div>
   );
 }
 

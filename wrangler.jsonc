@@ -1,0 +1,11 @@
+{
+  "name": "press-do-rss",
+  "main": "press-do-worker/index.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "newsmap-js/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/rss/*", "/health"]
+  },
+  "previews": {}
+}

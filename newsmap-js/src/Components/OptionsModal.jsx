@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ucfirst } from '../util.js';
 import * as palettes from '../colours.js';
-import editions from '../data/editions.json';
+import allEditions from '../data/editions.json';
+import {edition as rdEdition} from '../sources/DominicanNews.js';
+const editions = allEditions.filter(e => e.value === rdEdition);
 
 /**
  *
@@ -50,11 +52,11 @@ export function OptionsModal({
   return (
     <div className="App-shade" onClick={onClose}>
       <div className="App-modal App-Options" onClick={e => e.stopPropagation()}>
-        <h1>Options</h1>
+        <h1>Opciones</h1>
         <div className="App-modalbody">
           <div className="App-formgroup">
             <label htmlFor="sel-editions">
-              Edition
+              Edición
             </label>
             <select
               id="sel-editions"
@@ -67,13 +69,13 @@ export function OptionsModal({
           </div>
           <div className="App-formgroup">
             <label htmlFor="chk-top-header">
-              Controls on Top
+              Controles arriba
             </label>
             <input id="chk-top-header" type="checkbox" checked={headerTop} onChange={e => setSavedState({ headerTop: e.target.checked })} />
           </div>
           <div className="App-formgroup">
             <label htmlFor="sel-layout-mode">
-              Layout Mode
+              Diseño
             </label>
             <select id="sel-layout-mode" value={mode} onChange={e => setSavedState({ mode: e.target.value })}>
               <option value="tree">Tree Map</option>
@@ -83,13 +85,13 @@ export function OptionsModal({
           </div>
           <div className="App-formgroup">
             <label htmlFor="sel-weighting-mode">
-              Weighting Mode
+              Tamaño de noticia
             </label>
             <select id="sel-weighting-mode" value={weightingMode} onChange={e => setSavedState({ weightingMode: e.target.value })}>
-              <option value="time">Time based</option>
-              {/* <option value="sourceCount">By source count alone</option> */}
-              <option value="sources">By source count and Google News position</option>
-              <option value="position">By Google News position</option>
+              <option value="time">Por actualidad</option>
+              <option value="sourceCount">Por cantidad de medios</option>
+              <option value="sources">Por medios y posición en el mapa</option>
+              <option value="position">Por posición en la lista agrupada</option>
             </select>
           </div>
           <div className="App-formgroup">
@@ -115,11 +117,11 @@ export function OptionsModal({
           </div>
           <div className="App-formgroup">
             <label htmlFor="num-per-cat">
-              Items per category
+              Noticias por categoría
             </label>
             <div>
               <input id="num-per-cat" type="number" min={0} value={itemsPerCategory} onChange={e => setSavedState({ itemsPerCategory: e.target.value })} />
-              <p style={{ fontStyle: "italic", fontSize: "0.8em" }}>(Max is about 70 for most editions)</p>
+              <p style={{ fontStyle: "italic", fontSize: "0.8em" }}>(Depende de los titulares disponibles)</p>
             </div>
           </div>
           <div className="App-formgroup">
@@ -140,7 +142,7 @@ export function OptionsModal({
             donationLink && <DonationLink link={donationLink} />
           }
           <p style={{ textAlign: "right", marginBottom: 0 }}>
-            <button onClick={onClose}>Dismiss</button>
+            <button onClick={onClose}>Cerrar</button>
           </p>
         </div>
       </div>

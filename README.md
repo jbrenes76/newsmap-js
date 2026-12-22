@@ -8,7 +8,7 @@ Edición dominicana experimental de [NewsMap.JS](https://github.com/IJMacD/newsm
 RSS públicos de los medios
           │
           ▼
-Cloudflare Worker press-do-rss
+Cloudflare Worker press-do-webapp
    valida, clasifica, agrupa, almacena temporalmente en caché
           │
           ├─ /api/news       → JSON de todos los titulares agrupados
@@ -44,7 +44,7 @@ Abrir `http://localhost:8787`. `npm run dev` compila y utiliza Wrangler local. E
 
 ## Cloudflare Workers + GitHub
 
-Se conserva el nombre histórico del Worker **press-do-rss**. Conectar el Worker existente al repositorio `jbrenes76/newsmap-js` y configurar:
+El Worker histórico press-do-rss se renombró a **press-do-webapp**. El frontend y RSS están en ese único Worker. Conectar el Worker existente al repositorio `jbrenes76/newsmap-js` y configurar:
 
 - Production branch: `master`
 - Root directory: `/`

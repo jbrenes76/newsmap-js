@@ -5,9 +5,7 @@ import Edition from './Edition.jsx';
 import { ucfirst, luminance } from '../util.js';
 import defaultColours, * as palettes from '../colours.js';
 
-import allEditions from '../data/editions.json';
-import { edition as rdEdition, labels as rdLabels } from '../sources/DominicanNews.js';
-const editions = allEditions.filter(e => e.value === rdEdition);
+import editions from '../data/editions.json';
 import availableCategories from '../data/categories.json';
 
 import './App.css';
@@ -67,7 +65,7 @@ class App extends Component {
     const defaultState = {
       categories: [],
       selectedCategories: availableCategories,
-      selectedEditions: [rdEdition],
+      selectedEditions: ["GB_en"],
       mode: "tree",
       showImages: false,
       showGradient: true,
@@ -79,7 +77,7 @@ class App extends Component {
       newTab: true,
       enableSourcesModal: false,
       wakeLock: false,
-      weightingMode: "sourceCount",
+      weightingMode: "time",
       searchValue: defaultSearchContextValue,
       selectedArticle: null,
     };
@@ -89,7 +87,6 @@ class App extends Component {
       ...defaultState,
       ...getSavedState(),
       ...getQueryState(),
-      selectedEditions: [rdEdition],
     };
 
     // Save selected Edition in case it has come from the query params
@@ -147,7 +144,7 @@ class App extends Component {
   }
 
   handleEditionChange(editions) {
-    this.setSavedState({ selectedEditions: [rdEdition] });
+    this.setSavedState({ selectedEditions: editions });
 
     this.setState({ categories: [] });
   }
@@ -271,7 +268,7 @@ class App extends Component {
     }
 
     const titleParts = [
-      "Newsmap RD",
+      "NewsMap.JS",
       editions.filter(ed => this.state.selectedEditions.includes(ed.value)).map(ed => ed.name).join(", "),
     ];
 
@@ -289,19 +286,21 @@ class App extends Component {
       <header className="App-header">
         <div className="App-header-config">
           <div className="App-header-config-topline">
-            <h1 className="App-title" style={{ flex: 1 }}><a href="/">Newsmap RD</a></h1>
+            <h1 className="App-title" style={{ flex: 1 }}><a href="https://newsmap.ijmacd.com">NewsMap.JS</a></h1>
             <div className="App-header-controls">
-              <button style={{ margin: 4 }} onClick={() => this.setState({ showOptions: true })}>Opciones</button>
-              <button style={{ margin: 4 }} onClick={() => this.ref && requestFullscreen(this.ref)}>Pantalla completa</button>
-              <button style={{ margin: 4, outline: searchValue.enabled ? "2px solid red" : void 0 }} onClick={() => this.setState({ showSearchOptions: true })}>{searchValue.enabled ? "Búsqueda activa" : "Buscar"}</button>
+              <button style={{ margin: 4 }} onClick={() => this.setState({ showOptions: true })}>Options</button>
+              <button style={{ margin: 4 }} onClick={() => this.ref && requestFullscreen(this.ref)}>Fullscreen</button>
+              <button style={{ margin: 4, outline: searchValue.enabled ? "2px solid red" : void 0 }} onClick={() => this.setState({ showSearchOptions: true })}>{searchValue.enabled ? "Search Active" : "Search"}</button>
             </div>
             {
               "wakeLock" in navigator &&
-              <label style={{ margin: 4 }}><input type="checkbox" checked={wakeLock} onChange={(e) => this.setState({ wakeLock: e.target.checked })} /> Mantener pantalla activa</label>
+              <label style={{ margin: 4 }}><input type="checkbox" checked={wakeLock} onChange={(e) => this.setState({ wakeLock: e.target.checked })} /> Keep Screen On</label>
             }
           </div>
           <p className="App-intro">
-            Titulares de medios dominicanos · <a href="/rss/all.xml">RSS</a> · Basado en <a href="https://github.com/IJMacD/newsmap-js">NewsMap.JS</a>.
+            Data from <a href="https://news.google.com">Google News</a>.
+            Inspired by <a href="http://newsmap.jp">newsmap.jp</a>.
+            Fork me on <a href="https://github.com/ijmacd/newsmap-js">GitHub</a>.
           </p>
         </div>
         <div className="App-category-chooser">
@@ -322,7 +321,7 @@ class App extends Component {
                     checked={active}
                     onChange={this.onCategoryChange}
                     value={cat} />
-                  {rdLabels[cat] || ucfirst(cat)}
+                  {ucfirst(cat)}
                 </label>
               )
             })
